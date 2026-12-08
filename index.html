@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Auf dem iPad "Zum Home-Bildschirm" hinzufuegen: startet dann ohne Safari-Leiste -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rechner">
+<title>Rechner-Suite (GeoGebra)</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+  #ggb-element { position: fixed; top: 0; left: 0; width: 100%; height: 100%; }
+  #fehler { display: none; margin: 2em; font: 17px -apple-system, system-ui, sans-serif; color: #333; }
+</style>
+<!-- Offizielles Einbett-Skript von GeoGebra. Die Rechner-Suite selbst wird von geogebra.org geladen. -->
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+</head>
+<body>
+<div id="ggb-element"></div>
+<p id="fehler">Der Rechner konnte nicht geladen werden. Er kommt direkt von geogebra.org,
+  deshalb braucht die Seite eine Internetverbindung.</p>
+<script>
+  var parameters = {
+    appName: "suite",        // Rechner-Suite (GeoGebraConstants.SUITE_APPCODE)
+    app: true,               // App-Modus: fuellt den Bildschirm, volle Oberflaeche
+    width: window.innerWidth,
+    height: window.innerHeight,
+    showMenuBar: true,
+    showToolBar: true,
+    showAlgebraInput: true,
+    showZoomButtons: true,
+    enableShiftDragZoom: true,
+    appletOnLoad: function (api) {
+      // Bei Drehen des iPads oder Groessenaenderung neu anpassen
+      var anpassen = function () { api.setSize(window.innerWidth, window.innerHeight); };
+      window.addEventListener("resize", anpassen);
+      window.addEventListener("orientationchange", anpassen);
+    }
+  };
+
+  if (typeof GGBApplet === "undefined") {
+    document.getElementById("fehler").style.display = "block";
+  } else {
+    var applet = new GGBApplet(parameters, true); // true = volle Web-App
+    window.addEventListener("load", function () { applet.inject("ggb-element"); });
+  }
+</script>
+</body>
+</html>
