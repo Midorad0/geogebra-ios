@@ -39,6 +39,19 @@
     }
   };
 
+  // Pruefungsmodus: Mit gesetzter examLaunchURL zeigt das Menue "Pruefungsmodus".
+  // Beim Start leitet GeoGebra auf diese Adresse weiter ($mode = gewaehlte Pruefungsart),
+  // und die Seite startet dann mit examMode + featureSet direkt im Pruefungsmodus.
+  // Quelle: MenuViewController.shouldCreateExamEntry, StartExamAction.showSEBDialog,
+  // AppW.isLockedExam (GeoGebra-Code, Commit b43b6247)
+  var basisAdresse = location.origin + location.pathname;
+  parameters.examLaunchURL = basisAdresse + "?pruefung=$mode";
+  var pruefung = new URLSearchParams(location.search).get("pruefung");
+  if (pruefung && /^[a-z_]+$/i.test(pruefung)) {
+    parameters.examMode = true;
+    parameters.featureSet = pruefung;
+  }
+
   if (typeof GGBApplet === "undefined") {
     document.getElementById("fehler").style.display = "block";
   } else {
